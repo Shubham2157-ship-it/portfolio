@@ -1,0 +1,129 @@
+/* theme.css - Demo Portfolio Theme */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:#f25d07;
+  color:rgb(199, 159, 159);
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+
+header{
+  text-align:center;
+  padding:50px 10px;
+}
+
+.profile{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#ec4899);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:60px;
+  margin:auto;
+}
+
+h1{font-size:32px;margin-top:15px}
+h1 span{color:#818cf8}
+
+.tag{
+  background:#1e293b;
+  padding:8px 16px;
+  border-radius:20px;
+  display:inline-block;
+  margin-top:12px;
+  color:#cbd5e1;
+}
+
+.btn{
+  display:inline-block;
+  background:#6366f1;
+  color:white;
+  padding:12px 25px;
+  border-radius:25px;
+  text-decoration:none;
+  margin:15px 5px;
+  font-weight:bold;
+}
+
+.btn2{
+  background:transparent;
+  border:2px solid #6366f1;
+}
+
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:16px;
+  margin:15px 0;
+}
+
+.card h2{
+  margin-bottom:10px;
+  color:#818cf8;
+}
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.skill{
+  background:#334155;
+  padding:8px 14px;
+  border-radius:20px;
+  font-size:14px;
+}
+
+.project{
+  background:#0f172a;
+  padding:15px;
+  border-radius:12px;
+  margin-top:12px;
+  border:1px solid #334155;
+}
+
+.project h3{color:white}
+.project p{color:#94a3b8;font-size:14px;margin:6px 0}
+.project a{color:#818cf8;text-decoration:none;font-weight:bold}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:#94a3b8;
+  font-size:14px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:none;
+  background:#0f172a;
+  color:white;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#6366f1;
+  border:none;
+  color:white;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
