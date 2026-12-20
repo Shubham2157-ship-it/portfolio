@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova 2026 | Event Registration</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        h2 {
+            color: #1a237e;
+            border-left: 4px solid #3949ab;
+            padding-left: 10px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a237e;
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin: 10px 0 20px;
+            font-size: 1.1rem;
+            color: #c5cae9;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+            background-color: #3949ab;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #5c6bc0;
+        }
+
+        /* Schedule Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3949ab;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Featured Speakers */
+        .speakers-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .speaker-card {
+            flex: 1;
+            min-width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .speaker-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            background-color: #e0e0e0;
+        }
+
+        /* Registration Form */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .inline-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .inline-options label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button[type="submit"] {
+            background-color: #1a237e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #3949ab;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #263238;
+            color: #eceff1;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #80cbc4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Header & Navigation -->
+    <header>
+        <h1>TechNova 2026</h1>
+        <p>Annual AI, Web &amp; Robotics Symposium</p>
+        <nav>
+            <ul>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+                <li><a href="#register">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. Event Schedule -->
+        <section id="schedule">
+            <h2>Event Schedule</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Session Name</th>
+                        <th>Venue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>09:30 AM - 10:30 AM</td>
+                        <td>Opening Keynote: The Future of Autonomous AI</td>
+                        <td>Main Auditorium</td>
+                    </tr>
+                    <tr>
+                        <td>11:00 AM - 01:00 PM</td>
+                        <td>Hands-on AI &amp; Machine Learning Workshop</td>
+                        <td>Computer Lab 1</td>
+                    </tr>
+                    <tr>
+                        <td>02:00 PM - 02:30 PM</td>
+                        <td>24-Hour Hackathon Kickoff &amp; Problem Reveal</td>
+                        <td>Innovation Hub</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. Featured Speakers -->
+        <section id="speakers">
+            <h2>Featured Speakers</h2>
+            <div class="speakers-grid">
+                <article class="speaker-card">
+                    <img src="https://placeholder.com" alt="Dr. Aravind Sharma">
+                    <h3>Dr. Aravind Sharma</h3>
+                    <p><strong>Lead AI Researcher, QuantumLabs</strong></p>
+                    <p>Topic: Ethical AI &amp; Neural Architectures</p>
+                </article>
+
+                <article class="speaker-card">
+                    <img src="https://placeholder.com" alt="Priya Nair">
+                    <h3>Priya Nair</h3>
+                    <p><strong>Principal Security Engineer, CyberShield</strong></p>
+                    <p>Topic: Zero-Trust Web Security in 2026</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. Registration Form -->
+        <section id="register">
+            <h2>Register Your Spot</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">College Email *</label>
+                    <input type="email" id="email" name="email" placeholder="student@college.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="track">Select Track</label>
+                    <select id="track" name="track">
+                        <option value="ai">Artificial Intelligence</option>
+                        <option value="web">Web Development</option>
+                        <option value="cybersecurity">Cybersecurity</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>T-Shirt Size</label>
+                    <div class="inline-options">
+                        <label><input type="radio" name="tshirt" value="S" required> S</label>
+                        <label><input type="radio" name="tshirt" value="M"> M</label>
+                        <label><input type="radio" name="tshirt" value="L"> L</label>
+                        <label><input type="radio" name="tshirt" value="XL"> XL</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Dietary Preference</label>
+                    <div class="inline-options">
+                        <label><input type="checkbox" name="diet" value="vegetarian"> Vegetarian</label>
+                        <label><input type="checkbox" name="diet" value="non-vegetarian"> Non-Vegetarian</label>
+                        <label><input type="checkbox" name="diet" value="vegan"> Vegan</label>
+                    </div>
+                </div>
+
+                <button type="submit">Complete Registration</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- 5. Footer -->
+    <footer>
+        <p>Questions? Contact us at <a href="mailto:organizers@technova2026.edu">organizers@technova2026.edu</a></p>
+        <p>&copy; 2026 TechNova Organizing Committee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
