@@ -31,6 +31,7 @@
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#charlie-game">Charlie</a>
           <a href="#contact">Contact</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
@@ -117,6 +118,138 @@
             </div>
             <a class="project-link" href="#home" aria-label="Back to the top of my portfolio">↗</a>
           </article>
+          <article class="project-card reveal">
+            <div class="project-number">02 <span> / BROWSER GAME</span></div>
+            <div class="project-content">
+              <h3>Charlie, Charlie Challenge</h3>
+              <p>A playful, browser-ready version of my C project. Ask a yes-or-no question and see where the pencils point.</p>
+              <div class="project-tags"><span>JavaScript</span><span>Interactive</span><span>Play in browser</span></div>
+            </div>
+            <a class="project-link" href="#charlie-game" aria-label="Play the Charlie, Charlie Challenge">↗</a>
+          </article>
+        </section>
+
+        <section class="content-section charlie-section" id="charlie-game" aria-labelledby="charlie-title">
+          <div class="section-heading reveal">
+            <p class="eyebrow">A little game, right here</p>
+            <h2 id="charlie-title">Charlie, Charlie <span>Challenge.</span></h2>
+            <p class="game-intro">Think of a yes-or-no question, type it below, and let the pencils choose. This is just for fun.</p>
+          </div>
+          <div class="charlie-game reveal">
+            <div class="charlie-board" aria-label="Game board. The top quadrants are No and Yes; the bottom quadrants are Yes and No.">
+              <span class="board-label board-top-left">NO</span>
+              <span class="board-label board-top-right">YES</span>
+              <span class="board-label board-bottom-left">YES</span>
+              <span class="board-label board-bottom-right">NO</span>
+              <span class="board-cross" aria-hidden="true"></span>
+              <span class="board-pencil" aria-hidden="true"></span>
+            </div>
+            <p class="board-result" id="board-result">The pencils are still.</p>
+            <form class="charlie-form" id="charlie-form">
+              <label for="charlie-question">Ask Charlie a yes-or-no question</label>
+              <div class="charlie-input-row">
+                <input id="charlie-question" name="question" type="text" maxlength="199" autocomplete="off" placeholder="Charlie, Charlie, are you there?" required>
+                <button class="button button-primary" type="submit">Ask Charlie <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="game-hint">Type “quit” or include “stop” to end the game.</p>
+            </form>
+            <div class="game-log" id="game-log" role="log" aria-live="polite" aria-relevant="additions">
+              <p class="game-log-empty">Your questions and Charlie’s answers will appear here.</p>
+            </div>
+            <button class="button button-secondary game-restart" id="game-restart" type="button" hidden>Play again</button>
+            <details class="source-details">
+              <summary>View the original C code</summary>
+              <div class="source-content">
+                <p>Copy this program into a C compiler to build and run the original command-line game.</p>
+                <div class="source-toolbar">
+                  <span>C source · charlie.c</span>
+                  <button class="button button-secondary copy-source" id="copy-charlie-source" type="button">Copy code</button>
+                </div>
+                <pre class="source-code"><code id="charlie-c-source">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;time.h&gt;
+
+// Function to draw the YES / NO grid
+void drawGrid(int result) {
+    printf("\n        NO       |       YES      \n");
+    printf("                 |                \n");
+
+    if (result == 1) {
+        // Pencil points towards YES (top-right / bottom-left diagonal)
+        printf("               / | /              \n");
+        printf("   ------------  +  ------------  \n");
+        printf("              /  | /              \n");
+    } else if (result == 0) {
+        // Pencil points towards NO (top-left / bottom-right diagonal)
+        printf("              \\  | \\              \n");
+        printf("   ------------  +  ------------  \n");
+        printf("               \\ | \\              \n");
+    } else {
+        // Balanced starting cross
+        printf("                 |                \n");
+        printf("   --------------+--------------  \n");
+        printf("                 |                \n");
+    }
+
+    printf("                 |                \n");
+    printf("       YES       |       NO       \n\n");
+}
+
+int main() {
+    char question[200];
+    int answer;
+
+    // Seed the random number generator using current time
+    srand(time(0));
+
+    printf("=========================================\n");
+    printf("      CHARLIE CHARLIE CHALLENGE (C)      \n");
+    printf("=========================================\n");
+    printf("Rules:\n");
+    printf("1. Start by asking: Charlie, Charlie, are you there?\n");
+    printf("2. Type 'quit' or ask 'can we stop' to exit.\n");
+
+    drawGrid(-1); // Show initial balanced pencil
+
+    while (1) {
+        printf("Ask Charlie a Yes/No question: ");
+        fgets(question, sizeof(question), stdin);
+
+        // Remove trailing newline character from fgets
+        question[strcspn(question, "\n")] = 0;
+
+        // Check if user wants to stop
+        if (strcmp(question, "quit") == 0 || strstr(question, "stop") != NULL) {
+            printf("\nCharlie says: YES (Goodbye!)\n");
+            drawGrid(1);
+            break;
+        }
+
+        // Ignore empty inputs
+        if (strlen(question) == 0) {
+            continue;
+        }
+
+        // Generate random 0 (NO) or 1 (YES)
+        answer = rand() % 2;
+
+        printf("\n*The top pencil slowly rotates...*\n");
+        drawGrid(answer);
+
+        if (answer == 1) {
+            printf(">> Charlie moved to: YES <<\n\n");
+        } else {
+            printf(">> Charlie moved to: NO <<\n\n");
+        }
+    }
+
+    return 0;
+}</code></pre>
+                <p class="copy-source-status" id="copy-source-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+          </div>
         </section>
 
         <section class="contact-section reveal" id="contact" aria-labelledby="contact-title">
